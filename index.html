@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>一件小事 · 一分钟拆解</title>
+<style>
+  :root{
+    --bg:#f6f4ef;
+    --card:#ffffff;
+    --ink:#233027;
+    --ink-soft:#5c6b60;
+    --line:#e3ddd3;
+    --green:#3f6b52;
+    --green-soft:#e8efe9;
+    --clay:#b4673c;
+    --clay-soft:#f8ece3;
+    --shadow:0 8px 28px rgba(35,48,39,.08);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei","WenQuanYi Micro Hei",sans-serif;
+    line-height:1.65;padding:0 0 60px;
+  }
+  .wrap{max-width:640px;margin:0 auto;padding:0 18px}
+  header{padding:34px 0 10px;text-align:center}
+  .kicker{font-size:12px;letter-spacing:.28em;color:var(--clay);margin-bottom:10px}
+  h1{font-size:26px;margin:0 0 8px;letter-spacing:.5px}
+  .sub{font-size:14px;color:var(--ink-soft);margin:0}
+  .steps{display:flex;justify-content:center;gap:8px;margin:22px 0 6px}
+  .dot{width:26px;height:4px;border-radius:4px;background:var(--line)}
+  .dot.on{background:var(--green)}
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:22px 20px;box-shadow:var(--shadow);margin-top:14px;
+  }
+  .panel{display:none;animation:fade .35s ease}
+  .panel.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  label{display:block;font-size:13px;color:var(--ink-soft);margin:0 0 8px}
+  textarea,input[type=text]{
+    width:100%;border:1px solid var(--line);border-radius:12px;background:#fdfcf9;
+    padding:12px 13px;font-size:15px;color:var(--ink);font-family:inherit;resize:vertical;
+  }
+  textarea:focus,input:focus{outline:none;border-color:var(--green)}
+  .chiprow{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+  .chip{
+    border:1px solid var(--line);background:#fff;color:var(--ink-soft);
+    border-radius:999px;padding:7px 13px;font-size:13px;cursor:pointer;transition:.2s;
+  }
+  .chip:hover{border-color:var(--green);color:var(--green)}
+  .chip.on{background:var(--green);border-color:var(--green);color:#fff}
+  button{
+    border:none;border-radius:12px;font-family:inherit;cursor:pointer;
+    padding:13px 18px;font-size:15px;font-weight:600;transition:.2s;
+  }
+  .primary{background:var(--green);color:#fff;width:100%;margin-top:16px}
+  .primary:hover{filter:brightness(1.08)}
+  .primary:disabled{opacity:.45;cursor:not-allowed}
+  .ghost{background:transparent;color:var(--ink-soft);border:1px solid var(--line);width:100%;margin-top:10px}
+  .loading{text-align:center;padding:26px 0;color:var(--ink-soft);font-size:14px}
+  .spinner{
+    width:30px;height:30px;border:3px solid var(--green-soft);border-top-color:var(--green);
+    border-radius:50%;margin:0 auto 12px;animation:spin .8s linear infinite;
+  }
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .block{margin-bottom:18px}
+  .block h3{
+    font-size:13px;color:var(--clay);margin:0 0 6px;letter-spacing:.06em;font-weight:600;
+  }
+  .block p{margin:0;font-size:15px}
+  .quote{
+    background:var(--green-soft);border-left:3px solid var(--green);
+    padding:10px 12px;border-radius:0 10px 10px 0;font-size:14px;color:var(--ink-soft);
+  }
+  ul.act{margin:6px 0 0;padding-left:18px}
+  ul.act li{margin-bottom:6px;font-size:15px}
+  .meta{font-size:12px;color:var(--ink-soft);text-align:center;margin-top:14px}
+  .book{background:var(--clay-soft);border:1px solid #ecd9c8}
+  .book h3{color:var(--clay);margin:0 0 6px;font-size:16px}
+  .book p{font-size:14px;color:var(--ink-soft);margin:0 0 14px}
+  fieldset{border:none;padding:0;margin:0 0 12px}
+  fieldset label{font-size:12px;margin-bottom:6px}
+  .twocol{display:flex;gap:10px}
+  .twocol>div{flex:1}
+  .ok{display:none;text-align:center;padding:10px 0}
+  .ok .big{font-size:34px;margin-bottom:8px}
+  footer{text-align:center;font-size:12px;color:#93a098;margin-top:26px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">一 件 小 事</div>
+    <h1>一分钟，把小事拆开</h1>
+    <p class="sub">说一件最近让你犯嘀咕的小事，先给个思路，需要的话再找人聊。</p>
+    <div class="steps">
+      <div class="dot on" id="d1"></div>
+      <div class="dot" id="d2"></div>
+      <div class="dot" id="d3"></div>
+    </div>
+  </header>
+
+  <!-- Step 1: input -->
+  <section class="card panel active" id="p1">
+    <label for="thing">最近有什么小事在心里打转？</label>
+    <textarea id="thing" rows="4" placeholder="比如：同事总在下班前扔新活给我，我不知道该不该直接说……"></textarea>
+    <div class="chiprow" id="chips"></div>
+    <button class="primary" id="go">开始拆解 · 约 1 分钟</button>
+    <p class="meta">只用于本次分析，不会保存或上传</p>
+  </section>
+
+  <!-- Step 2: breakdown -->
+  <section class="card panel" id="p2">
+    <div class="loading" id="load">
+      <div class="spinner"></div>
+      正在拆开这件事……
+    </div>
+    <div id="result" style="display:none">
+      <div class="block">
+        <h3>你真正卡住的是</h3>
+        <div class="quote" id="r-core"></div>
+      </div>
+      <div class="block">
+        <h3>拆成三点看</h3>
+        <ul class="act" id="r-points"></ul>
+      </div>
+      <div class="block">
+        <h3>现在就能做的一步</h3>
+        <p id="r-next"></p>
+      </div>
+      <div class="block">
+        <h3>如果这样还不行</h3>
+        <p id="r-alt"></p>
+      </div>
+      <button class="primary" id="toBook">这件事想找人当面聊聊 →</button>
+      <button class="ghost" id="again">再拆一件小事</button>
+    </div>
+  </section>
+
+  <!-- Step 3: booking -->
+  <section class="card panel book" id="p3">
+    <h3>预约一次真人沟通</h3>
+    <p>30 分钟，一对一，说完你有方向。</p>
+    <form id="bform">
+      <fieldset>
+        <label for="name">怎么称呼你</label>
+        <input type="text" id="name" placeholder="昵称即可">
+      </fieldset>
+      <fieldset>
+        <label for="way">联系方式（微信 / 手机）</label>
+        <input type="text" id="way" placeholder="用于确认时间">
+      </fieldset>
+      <div class="twocol">
+        <fieldset>
+          <label for="day">方便的日子</label>
+          <input type="text" id="day" placeholder="如：周三晚">
+        </fieldset>
+        <fieldset>
+          <label for="topic">想聊的方向</label>
+          <input type="text" id="topic" placeholder="如：职场沟通">
+        </fieldset>
+      </div>
+      <button class="primary" type="submit">提交预约</button>
+      <button class="ghost" type="button" id="back">回去看看拆解</button>
+    </form>
+    <div class="ok" id="ok">
+      <div class="big">🍃</div>
+      <p><strong>收到，会尽快联系你确认时间。</strong></p>
+      <p style="margin-top:6px">往心里放一放，这件事没那么急。</p>
+    </div>
+  </section>
+
+  <footer>先有个方向，再决定要不要深聊</footer>
+</div>
+
+<script>
+  var chips = ["职场沟通","人际分寸","要不要开口","家庭琐事","消费纠结","关系里的不舒服"];
+  var chipBox = document.getElementById("chips");
+  chips.forEach(function(c){
+    var b = document.createElement("button");
+    b.className = "chip"; b.type = "button"; b.textContent = c;
+    b.onclick = function(){
+      var on = b.classList.contains("on");
+      b.classList.toggle("on", !on);
+      var t = document.getElementById("thing");
+      if(!on){ t.value = (t.value ? t.value + " " : "") + c; }
+    };
+    chipBox.appendChild(b);
+  });
+
+  function show(n){
+    [1,2,3].forEach(function(i){
+      document.getElementById("p"+i).classList.toggle("active", i===n);
+      document.getElementById("d"+i).classList.toggle("on", i<=n);
+    });
+    window.scrollTo({top:0, behavior:"smooth"});
+  }
+
+  var templates = [
+    {
+      core: "你纠结的不是这件事本身，而是「说了会不会让关系变糟」。",
+      points: [
+        "表面问题：这件事该不该做 / 该不该说。",
+        "真实成本：你怕的不是麻烦本身，是拒绝之后的尴尬和后果。",
+        "隐藏信息：对方多半没有你想象中那么在意，你高估了自己的「存在感负荷」。"
+      ],
+      next: "用一句低风险的话试水：「我这边时间有点卡，能不能先对一下优先级？」——不是拒绝，是把球递回去。",
+      alt: "如果对方明显在越过边界，那就把话说在前面：明确你能做到多少、什么时候能给，剩下的温和地挡回去。"
+    },
+    {
+      core: "你真正难受的，是「付出没被看见」，而不是这件事有多难。",
+      points: [
+        "表面问题：又多了一件要处理的事。",
+        "情绪内核：委屈感来自「主动承担」被当成了「本来就该做」。",
+        "可操作点：把隐形的付出显性化，比闷头做得更有用。"
+      ],
+      next: "下次接手时，顺手把进度同步出来：「这部分我处理了，你那边还缺什么我一起看。」一句话既做了事，也留了痕。",
+      alt: "若长期如此，找个松弛的时机直说一次感受，不翻旧账，只讲「我希望被提前知会」。"
+    },
+    {
+      core: "你在等的其实是一个「允许」——允许自己不必做到最好、不必让所有人满意。",
+      points: [
+        "表面问题：选项之间难取舍。",
+        "深层需求：你想要的是一个能站得住的理由，好让自己安心。",
+        "判断标准：哪一边「后悔的成本更低」，就选哪边。"
+      ],
+      next: "给这件事设一个止损线：花 20 分钟查清楚最坏结果，如果最坏结果你能接受，现在就可以动。",
+      alt: "如果仍下不了决心，把两个选项各写三行好处三行代价，睡前看一遍，答案往往第二天自己就出来了。"
+    }
+  ];
+
+  document.getElementById("go").onclick = function(){
+    var v = document.getElementById("thing").value.trim();
+    if(!v){ document.getElementById("thing").focus(); return; }
+    show(2);
+    document.getElementById("load").style.display = "block";
+    document.getElementById("result").style.display = "none";
+    setTimeout(function(){
+      var t = templates[Math.floor(Math.random()*templates.length)];
+      document.getElementById("r-core").textContent = t.core;
+      var ul = document.getElementById("r-points"); ul.innerHTML = "";
+      t.points.forEach(function(p){
+        var li = document.createElement("li"); li.textContent = p; ul.appendChild(li);
+      });
+      document.getElementById("r-next").textContent = t.next;
+      document.getElementById("r-alt").textContent = t.alt;
+      document.getElementById("load").style.display = "none";
+      document.getElementById("result").style.display = "block";
+    }, 1600);
+  };
+
+  document.getElementById("again").onclick = function(){
+    document.getElementById("thing").value = "";
+    document.getElementById("result").style.display = "none";
+    show(1);
+  };
+  document.getElementById("toBook").onclick = function(){ show(3); };
+  document.getElementById("back").onclick = function(){ show(2); };
+
+  document.getElementById("bform").onsubmit = function(e){
+    e.preventDefault();
+    document.getElementById("bform").style.display = "none";
+    document.getElementById("ok").style.display = "block";
+  };
+</script>
+</body>
+</html>

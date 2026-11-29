@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One Small Thing · A 1-Minute Breakdown</title>
+<style>
+  :root{
+    --paper:#f7f4ee; --card:#fffdf9; --ink:#22201d; --ink-2:#5a564f;
+    --moss:#4a6b52; --moss-d:#3a5541; --clay:#b06a4a; --line:#e3ddd1;
+    --ok:#4a6b52;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    line-height:1.65;font-size:16px;
+  }
+  .wrap{max-width:640px;margin:0 auto;padding:28px 18px 60px;}
+  header{padding:12px 0 22px;}
+  .kicker{
+    font-size:11px;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--clay);font-weight:700;margin-bottom:10px;
+  }
+  h1{font-size:26px;line-height:1.25;margin:0 0 8px;letter-spacing:-.02em;}
+  h1 em{font-style:italic;color:var(--moss);}
+  .sub{color:var(--ink-2);font-size:15px;margin:0;}
+
+  .steps{display:flex;gap:6px;margin:24px 0 18px;}
+  .step{flex:1;text-align:center;font-size:11px;color:#a8a298;letter-spacing:.06em;}
+  .step .dot{
+    width:22px;height:22px;border-radius:50%;background:var(--line);color:#fff;
+    display:flex;align-items:center;justify-content:center;margin:0 auto 6px;
+    font-size:11px;font-weight:700;transition:background .3s;
+  }
+  .step.on .dot{background:var(--moss);}
+  .step.on{color:var(--moss);font-weight:600;}
+
+  .card{
+    background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:22px 18px;box-shadow:0 1px 2px rgba(0,0,0,.02);
+  }
+  .panel{display:none;animation:fade .4s ease both;}
+  .panel.show{display:block;}
+  @keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+
+  label{display:block;font-size:13px;font-weight:600;color:var(--ink-2);margin-bottom:8px;}
+  textarea,input,select{
+    width:100%;font-family:inherit;font-size:16px;color:var(--ink);
+    background:#fff;border:1px solid var(--line);border-radius:10px;
+    padding:12px 12px;outline:none;transition:border-color .2s,box-shadow .2s;
+  }
+  textarea{min-height:110px;resize:vertical;line-height:1.6;}
+  textarea:focus,input:focus,select:focus{border-color:var(--moss);box-shadow:0 0 0 3px rgba(74,107,82,.1);}
+  .hint{font-size:12px;color:#9a948a;margin-top:8px;}
+
+  .chips{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0 18px;}
+  .chip{
+    font-size:13px;padding:7px 12px;border-radius:999px;
+    border:1px solid var(--line);background:#fff;color:var(--ink-2);
+    cursor:pointer;transition:all .18s;
+  }
+  .chip:active{transform:scale(.97);}
+  .chip.on{background:var(--moss);border-color:var(--moss);color:#fff;}
+
+  button{
+    font-family:inherit;font-size:16px;font-weight:600;cursor:pointer;
+    border:none;border-radius:10px;padding:13px 16px;width:100%;
+    background:var(--moss);color:#fff;transition:background .2s,transform .12s;
+  }
+  button:active{transform:scale(.99);}
+  button:disabled{background:#c3c9c1;cursor:not-allowed;}
+  button.ghost{background:transparent;color:var(--ink-2);border:1px solid var(--line);font-weight:500;}
+  .btn-row{display:flex;gap:10px;margin-top:16px;}
+  .btn-row button{flex:1;}
+
+  .loading{text-align:center;padding:26px 0 8px;}
+  .spin{
+    width:30px;height:30px;border-radius:50%;margin:0 auto 14px;
+    border:2.5px solid var(--line);border-top-color:var(--moss);
+    animation:rot .8s linear infinite;
+  }
+  @keyframes rot{to{transform:rotate(360deg);}}
+  .loading p{margin:0;font-size:14px;color:var(--ink-2);}
+  .loading .t{font-size:12px;color:#a8a298;margin-top:6px;}
+
+  .result .q{
+    font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--clay);
+    font-weight:700;margin-bottom:8px;
+  }
+  .result blockquote{
+    margin:0 0 18px;padding:12px 14px;background:#f2efe7;border-radius:10px;
+    font-size:15px;color:var(--ink-2);border-left:3px solid var(--clay);
+  }
+  .block{margin-bottom:18px;}
+  .block h3{
+    font-size:14px;margin:0 0 7px;color:var(--moss-d);
+    display:flex;align-items:center;gap:6px;
+  }
+  .block h3 span{
+    width:17px;height:17px;border-radius:5px;background:var(--moss);color:#fff;
+    font-size:10px;display:inline-flex;align-items:center;justify-content:center;
+  }
+  .block p{margin:0;font-size:15px;color:#38352f;}
+  .block ol{margin:0;padding-left:20px;}
+  .block li{margin-bottom:6px;font-size:15px;}
+
+  .cta{
+    margin-top:22px;padding:18px 16px;border-radius:12px;
+    background:#eef2ec;border:1px dashed #b9c7ba;text-align:center;
+  }
+  .cta h4{margin:0 0 5px;font-size:16px;}
+  .cta p{margin:0 0 14px;font-size:13px;color:var(--ink-2);}
+
+  .field{margin-bottom:14px;}
+  .two{display:flex;gap:10px;}
+  .two .field{flex:1;}
+
+  .done{text-align:center;padding:14px 0 4px;}
+  .done .mark{
+    width:44px;height:44px;border-radius:50%;background:var(--ok);color:#fff;
+    display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:20px;
+  }
+  .done h3{margin:0 0 8px;font-size:18px;}
+  .done p{color:var(--ink-2);font-size:14px;margin:0 0 6px;}
+  .foot{text-align:center;font-size:12px;color:#a8a298;margin-top:26px;line-height:1.7;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="kicker">One Small Thing</div>
+    <h1>One thing on your mind,<br><em>broken down in a minute.</em></h1>
+    <p class="sub">Describe what's been puzzling you lately. You'll get a clear read on it — and, if you want, a real person to talk it through with.</p>
+  </header>
+
+  <div class="steps">
+    <div class="step on" id="s1"><div class="dot">1</div>TELL US</div>
+    <div class="step" id="s2"><div class="dot">2</div>BREAKDOWN</div>
+    <div class="step" id="s3"><div class="dot">3</div>TALK IT OVER</div>
+  </div>
+
+  <!-- 1 · input -->
+  <section class="card panel show" id="p1">
+    <label for="thing">What's been on your mind?</label>
+    <textarea id="thing" placeholder="e.g. My manager asked me to take on a colleague's project. I don't want to say no out loud, but I'm already at capacity — and I'm not sure what they're really testing."></textarea>
+    <div class="chips" id="chips"></div>
+    <button id="go">Break it down · about 1 min</button>
+    <p class="hint">Don't worry about phrasing it well. One or two rough sentences are enough.</p>
+  </section>
+
+  <!-- 2 · result -->
+  <section class="card panel result" id="p2">
+    <div id="loading" class="loading" style="display:none;">
+      <div class="spin"></div>
+      <p>Reading your situation…</p>
+      <p class="t">Sorting facts from assumptions · about 1 minute</p>
+    </div>
+    <div id="output" style="display:none;">
+      <div class="q">You said</div>
+      <blockquote id="echo"></blockquote>
+      <div class="block">
+        <h3><span>1</span>What you're actually stuck on</h3>
+        <p id="core"></p>
+      </div>
+      <div class="block">
+        <h3><span>2</span>Three ways to look at it</h3>
+        <ol id="angles"></ol>
+      </div>
+      <div class="block">
+        <h3><span>3</span>One thing you can do today</h3>
+        <p id="action"></p>
+      </div>
+      <div class="block">
+        <h3><span>4</span>If that still doesn't settle it</h3>
+        <p id="escalate"></p>
+      </div>
+      <div class="cta">
+        <h4>Talk it through with a real person</h4>
+        <p>30 minutes, one on one. You leave with a direction, not just ideas.</p>
+        <button id="toBook">Book a consultation →</button>
+      </div>
+      <div class="btn-row">
+        <button class="ghost" id="again">Another small thing</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 · booking -->
+  <section class="card panel" id="p3">
+    <div id="bookForm">
+      <label for="name">Your name</label>
+      <div class="field"><input id="name" placeholder="e.g. Alex Chen"></div>
+      <label for="contact">Email or WhatsApp / WeChat ID</label>
+      <div class="field"><input id="contact" placeholder="So we can send you the confirmation"></div>
+      <div class="two">
+        <div class="field">
+          <label for="day">Best time for you</label>
+          <select id="day">
+            <option value="">Pick one</option>
+            <option>This week, weekday evening</option>
+            <option>This weekend</option>
+            <option>Next week, daytime</option>
+            <option>Flexible — fit me in</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="mode">How</label>
+          <select id="mode">
+            <option value="">Pick one</option>
+            <option>Video call</option>
+            <option>Phone call</option>
+            <option>Chat</option>
+          </select>
+        </div>
+      </div>
+      <label for="focus">What do you most want to sort out?</label>
+      <div class="field"><input id="focus" placeholder="One sentence is enough"></div>
+      <button id="submitBook">Confirm booking</button>
+      <p class="hint">30 minutes · one-on-one · reschedulable up to 6 hours ahead.</p>
+    </div>
+    <div id="bookDone" class="done" style="display:none;">
+      <div class="mark">✓</div>
+      <h3>You're booked.</h3>
+      <p>We've reserved 30 minutes for you. The confirmation is on its way.</p>
+      <p>Your consultant will re-read your note before the call, so there's no need to start from the beginning.</p>
+      <div class="btn-row">
+        <button class="ghost" id="backHome">Back to start</button>
+      </div>
+    </div>
+  </section>
+
+  <p class="foot">
+    Not a diagnosis, not a decision for you — a clearer way to see your own.<br>
+    If something feels heavy or unsafe right now, reach out to someone you trust, or local emergency services.
+  </p>
+
+</div>
+
+<script>
+  const CHIPS = [
+    "A conversation at work I can't shake",
+    "Whether to say something to a friend",
+    "Family pressure I keep absorbing",
+    "Should I change jobs / quit",
+    "Money decision I keep putting off",
+    "I'm tired and don't know why"
+  ];
+  const TEMPLATES = [
+    {
+      core: "It isn't really the event itself — it's that you haven't decided how much of yourself to give here. You're waiting for a sign from the other person before you allow yourself a position.",
+      angles: [
+        "Separate the facts from the guess: what did they actually say, and what are you inferring from how they said it?",
+        "Name what you'd lose if you did nothing for two weeks. If the answer is 'not much', the urgency is borrowed.",
+        "You may be solving for being liked, when the real problem is being able to predict what happens next."
+      ],
+      action: "Write the one sentence you've been avoiding saying out loud. You don't have to send it — just have it ready.",
+      escalate: "If saying it changes things but doesn't settle you, the knot isn't in this situation. That's the part worth saying to a person."
+    },
+    {
+      core: "What's stuck is a decision you've made twice and reversed twice. Each time you re-open it, you pay the cost of deciding again without gaining any new information.",
+      angles: [
+        "Check whether this is reversible. Most things you're agonising over can be undone — treat them as experiments, not verdicts.",
+        "Ask what would make this decision official: a date, a message, a sum of money. Vague decisions stay open forever.",
+        "Notice whose standard you're measuring yourself against. If it isn't yours, the discomfort won't go away by deciding."
+      ],
+      action: "Set a point after which you stop re-deciding — then do the smallest irreversible step, even if it's tiny.",
+      escalate: "If you keep re-opening it even after it's settled, that loop is the real subject. A short conversation usually breaks it."
+    },
+    {
+      core: "You're carrying something that was never assigned to you. You picked it up because someone would otherwise have had to, and now it reads as your responsibility.",
+      angles: [
+        "Draw the line once: what happens if you simply don't do it? Often the answer is milder than you expect.",
+        "The cost isn't the task, it's the resentment building underneath it. That's the part that's expensive.",
+        "You may be trading certainty — being needed — for room to breathe. Both are real; only one is sustainable."
+      ],
+      action: "Reply once, gently and specifically: what you can do, what you can't, and by when. One message, not a debate.",
+      escalate: "If drawing the line reliably makes you feel guilty rather than relieved, that reaction is worth unpacking with someone."
+    }
+  ];
+
+  const $ = id => document.getElementById(id);
+  const panels = ["p1","p2","p3"].map($);
+  const steps = ["s1","s2","s3"].map($);
+
+  function show(id){
+    panels.forEach(p => p.classList.toggle("show", p.id === id));
+    const i = {p1:0,p2:1,p3:2}[id];
+    steps.forEach((s,k) => s.classList.toggle("on", k <= i));
+    window.scrollTo({top: 0, behavior: "smooth"});
+  }
+
+  // chips
+  const chipBox = $("chips");
+  CHIPS.forEach(text => {
+    const b = document.createElement("button");
+    b.className = "chip";
+    b.textContent = text;
+    b.onclick = () => {
+      const t = $("thing");
+      t.value = (t.value ? t.value.replace(/\s*$/,"") + " " : "") + text;
+      t.focus();
+    };
+    chipBox.appendChild(b);
+  });
+
+  // step 1 -> 2
+  $("go").onclick = () => {
+    const v = $("thing").value.trim();
+    if (!v) { $("thing").focus(); return; }
+    $("go").disabled = true;
+    $("loading").style.display = "block";
+    $("output").style.display = "none";
+    show("p2");
+
+    setTimeout(() => {
+      const t = TEMPLATES[Math.floor(Math.random() * TEMPLATES.length)];
+      $("echo").textContent = v.length > 190 ? v.slice(0,190) + "…" : v;
+      $("core").textContent = t.core;
+      $("angles").innerHTML = t.angles.map(a => "<li>" + a + "</li>").join("");
+      $("action").textContent = t.action;
+      $("escalate").textContent = t.escalate;
+      $("loading").style.display = "none";
+      $("output").style.display = "block";
+      $("go").disabled = false;
+    }, 1600);
+  };
+
+  $("toBook").onclick = () => show("p3");
+  $("again").onclick = () => {
+    $("thing").value = "";
+    show("p1");
+  };
+  $("backHome").onclick = () => {
+    $("bookForm").style.display = "block";
+    $("bookDone").style.display = "none";
+    show("p1");
+  };
+
+  // booking
+  $("submitBook").onclick = () => {
+    const need = ["name","contact","day","mode"];
+    let ok = true;
+    need.forEach(id => {
+      const el = $(id);
+      const empty = !el.value.trim();
+      el.style.borderColor = empty ? "#b06a4a" : "";
+      if (empty) ok = false;
+    });
+    if (!ok) return;
+    $("bookForm").style.display = "none";
+    $("bookDone").style.display = "block";
+    show("p3");
+  };
+</script>
+</body>
+</html>
